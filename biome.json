@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!dist", "!coverage", "!.next", "!**/*.css"]
+    "includes": ["**", "!dist", "!coverage", "!.next", "!**/*.css", "!**/*.md", "!**/*.yml"]
   },
   "formatter": {
     "enabled": true,
@@ -22,7 +22,7 @@
       "react": "recommended"
     },
     "rules": {
-      "recommended": true
+      "preset": "recommended"
     }
   },
   "javascript": {
@@ -40,6 +40,16 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["src/test/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noComponentHookFactories": "off"
+          }
+        }
+      }
+    },
     {
       "includes": ["src/app/error.tsx", "src/app/global-error.tsx"],
       "linter": {

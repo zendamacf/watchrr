@@ -14,9 +14,7 @@ export const TV_SHOW_STATUS_FILTER_ALL = 'all' as const;
 export const TV_SHOW_STATUS_FILTER_UNKNOWN = 'unknown' as const;
 
 export type TvShowStatusFilter =
-  | typeof TV_SHOW_STATUS_FILTER_ALL
-  | typeof TV_SHOW_STATUS_FILTER_UNKNOWN
-  | TmdbTvShowStatus;
+  typeof TV_SHOW_STATUS_FILTER_ALL | typeof TV_SHOW_STATUS_FILTER_UNKNOWN | TmdbTvShowStatus;
 
 export const TV_SHOW_STATUS_FILTER_OPTIONS: { value: TvShowStatusFilter; label: string }[] = [
   { value: TV_SHOW_STATUS_FILTER_ALL, label: 'All' },
