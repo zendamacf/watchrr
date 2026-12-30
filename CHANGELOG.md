@@ -1,5 +1,15 @@
 # watchrr
 
+## 3.6.1
+
+### Patch Changes
+
+- b9d0428: Updated @tanstack/react-query, countries-and-timezones, drizzle-orm, jose, lucide-react, postgres, react, react-dom, @biomejs/biome, @testing-library/user-event, @types/node, @vitest/coverage-v8, postcss, vitest (version-update:semver-major).
+- c8a4692: Updated glob from 14.0.4 to 14.0.7 (version-update:semver-patch).
+- 4d7ffe6: Updated @mantine/charts, @mantine/core, @mantine/hooks, @mantine/modals, @mantine/notifications (version-update:semver-minor).
+- d2194d2: Updated minimatch from 11.0.5 to 11.0.10 (version-update:semver-patch).
+- bfcb1cf: Updated next from 16.3.8 to 16.4.6 (version-update:semver-minor).
+
 ## 3.6.0
 
 ### Minor Changes
