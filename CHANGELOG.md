@@ -1,5 +1,15 @@
 # watchrr
 
+## 3.7.0
+
+### Minor Changes
+
+- 880c6f5: Pick a colour theme from the header or menu: Signal (the default), Velvet, Blue hour, Phosphor or Silver screen. Each works in light and dark mode, and the logo and browser tab icon take its colours.
+
+### Patch Changes
+
+- 5a6b421: On mobile, page links now live in the burger menu instead of a bottom tab bar.
+
 ## 3.6.1
 
 ### Patch Changes
