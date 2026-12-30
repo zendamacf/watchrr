@@ -10,7 +10,7 @@
 }
 
 /* Switch thumbs are white, which vanishes on a near-white accent */
-:root[data-mantine-color-scheme='dark'] .mantine-Switch-input:checked + * > .mantine-Switch-thumb {
+:root[data-mantine-color-scheme='dark'] .mantine-Switch-input:checked + * > .primary-switch-thumb {
   background-color: var(--mantine-primary-color-contrast);
 }
 

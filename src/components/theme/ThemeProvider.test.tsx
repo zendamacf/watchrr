@@ -1,4 +1,4 @@
-import { Button } from '@mantine/core';
+import { Button, Switch } from '@mantine/core';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -8,6 +8,7 @@ import { ThemeProvider } from './ThemeProvider';
 
 const cssVariables = () => Array.from(document.querySelectorAll('style'), (style) => style.textContent).join('');
 
+// Uses `render` rather than `renderWithProviders`, whose own MantineProvider would wrap the one under test
 describe('ThemeProvider', () => {
   afterEach(() => {
     // biome-ignore lint/suspicious/noDocumentCookie: clearing the cookie the provider set
@@ -56,6 +57,26 @@ describe('ThemeProvider', () => {
     );
 
     expect(screen.getByRole('button', { name: /Theme\s*Phosphor/ })).toBeInTheDocument();
+  });
+
+  it('only adjusts the thumb of switches in the primary colour', () => {
+    render(
+      <ThemeProvider initialThemeId="silver">
+        <Switch aria-label="Primary" />
+        <Switch aria-label="Delay" color="grape" />
+      </ThemeProvider>,
+    );
+
+    const thumb = (name: string) =>
+      screen.getByRole('switch', { name }).parentElement?.querySelector('.mantine-Switch-thumb');
+    expect(thumb('Primary')).toHaveClass('primary-switch-thumb');
+    expect(thumb('Delay')).not.toHaveClass('primary-switch-thumb');
+  });
+
+  it('separates the stacked chart series on Silver screen in dark mode', () => {
+    render(<ThemeProvider initialThemeId="silver">content</ThemeProvider>);
+
+    expect(cssVariables()).toContain('--chart-secondary: #5b87a8');
   });
 
   it('takes filled button text from the per-scheme contrast colour', () => {

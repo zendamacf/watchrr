@@ -23,6 +23,8 @@ type SchemeColors = {
   logoDone: string;
   /** Text on filled `signal` and `afterglow` elements. */
   contrast: string;
+  /** Second chart series, where `afterglow` is too close to `signal` to tell apart when stacked. */
+  chartSecondary?: string;
 };
 
 export type ThemePreset = {
@@ -251,7 +253,7 @@ export const THEME_PRESETS: Record<ThemeId, ThemePreset> = {
     lightPage: '#f3f3f4',
     scrim: '10, 10, 12',
     light: { logoAccent: '#232326', logoDone: '#4a6f8a', contrast: '#ffffff' },
-    darkScheme: { logoAccent: '#ececee', logoDone: '#9ec1da', contrast: '#131315' },
+    darkScheme: { logoAccent: '#ececee', logoDone: '#9ec1da', contrast: '#131315', chartSecondary: '#5b87a8' },
   },
 };
 

@@ -140,7 +140,7 @@ export const StatsPage = () => {
           type="stacked"
           series={[
             { name: 'Episodes', color: 'signal' },
-            { name: 'Movies', color: 'afterglow' },
+            { name: 'Movies', color: 'var(--chart-secondary)' },
           ]}
           withLegend
         />
@@ -170,7 +170,7 @@ export const StatsPage = () => {
             type="stacked"
             series={[
               { name: 'Episodes', color: 'signal' },
-              { name: 'Movies', color: 'afterglow' },
+              { name: 'Movies', color: 'var(--chart-secondary)' },
             ]}
             withLegend
             yAxisProps={{ width: 100 }}

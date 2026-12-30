@@ -12,6 +12,7 @@ import {
   Modal,
   mergeThemeOverrides,
   Paper,
+  Switch,
   type VariantColorsResolver,
 } from '@mantine/core';
 import { DEFAULT_THEME_ID, THEME_PRESETS, type ThemeId } from '@/lib/theme/presets';
@@ -101,6 +102,10 @@ const baseTheme = createTheme({
     Card: Card.extend({ defaultProps: { radius: 'lg' } }),
     Paper: Paper.extend({ defaultProps: { radius: 'lg' } }),
     Modal: Modal.extend({ defaultProps: { radius: 'lg' } }),
+    // Marks switches in the primary colour, whose thumb may need to contrast with it (globals.css)
+    Switch: Switch.extend({
+      classNames: (_theme, props): Record<string, string> => (props.color ? {} : { thumb: 'primary-switch-thumb' }),
+    }),
     ActionIcon: ActionIcon.extend({
       defaultProps: { loaderProps: { type: 'dots' } },
     }),
@@ -125,7 +130,8 @@ export function buildTheme(id: ThemeId) {
 export function buildCssVariables(id: ThemeId): CSSVariablesResolver {
   const preset = THEME_PRESETS[id];
 
-  const schemeVariables = ({ contrast, logoAccent, logoDone }: (typeof preset)['light']) => ({
+  const schemeVariables = ({ contrast, logoAccent, logoDone, chartSecondary }: (typeof preset)['light']) => ({
+    '--chart-secondary': chartSecondary ?? 'var(--mantine-color-afterglow-filled)',
     '--mantine-color-signal-contrast': contrast,
     '--mantine-color-afterglow-contrast': contrast,
     '--mantine-primary-color-contrast': contrast,
