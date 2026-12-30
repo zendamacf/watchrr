@@ -29,7 +29,8 @@ export const metadata: Metadata = {
     url: 'https://github.com/zendamacf/',
   },
   icons: {
-    icon: '/favicon.ico',
+    // ThemeProvider adds a themed SVG icon; declaring a size here lets browsers prefer that one
+    icon: { url: '/favicon.ico', sizes: '32x32' },
   },
 };
 

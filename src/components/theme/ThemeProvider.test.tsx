@@ -21,6 +21,15 @@ describe('ThemeProvider', () => {
     expect(cssVariables()).toContain('--mantine-color-body: #f8f1f2');
   });
 
+  it('draws the favicon in the theme colours', () => {
+    render(<ThemeProvider initialThemeId="velvet">content</ThemeProvider>);
+
+    const icon = document.querySelector('link[rel="icon"]');
+    const svg = decodeURIComponent(icon?.getAttribute('href') ?? '');
+    expect(svg).toContain('path{fill:#8c6100}');
+    expect(svg).toContain('(prefers-color-scheme:dark){path{fill:#e3b04b}}');
+  });
+
   it('switches theme from the menu and remembers it in a cookie', async () => {
     const user = userEvent.setup();
     render(
@@ -35,6 +44,8 @@ describe('ThemeProvider', () => {
 
     await waitFor(() => expect(cssVariables()).toContain('--mantine-color-signal-7: #1668c7'));
     expect(document.cookie).toContain(`${THEME_COOKIE}=bluehour`);
+    const icon = document.querySelector('link[rel="icon"]');
+    expect(decodeURIComponent(icon?.getAttribute('href') ?? '')).toContain('path{fill:#1668c7}');
   });
 
   it('names the current theme on the mobile menu row', () => {
