@@ -5,7 +5,8 @@ import type { ReactElement } from 'react';
 import classes from './useAlert.module.css';
 
 const successProps = {
-  color: 'afterglow',
+  // Shade 7 is dark in every theme, so the white notification text stays readable
+  color: 'afterglow.7',
   icon: <Check />,
   loading: false,
   autoClose: 2000,

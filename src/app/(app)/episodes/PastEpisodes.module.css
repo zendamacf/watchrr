@@ -3,7 +3,7 @@
 }
 
 .past-episodes-accordion-control {
-  color: white;
+  color: var(--mantine-primary-color-contrast);
   background-color: var(--mantine-primary-color-filled);
   border-radius: var(--mantine-radius-default);
 

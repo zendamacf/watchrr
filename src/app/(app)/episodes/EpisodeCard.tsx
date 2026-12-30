@@ -169,7 +169,8 @@ export const EpisodeCard = ({ episode, showDate, variant = 'scheduled' }: Props)
                 <ActionIcon
                   variant={'white'}
                   aria-label={`Copy ${episode.tvshows.name} ${episodeNumber}`}
-                  color={copied ? 'afterglow' : 'gray'}
+                  // Shade 7 is dark in every theme, so it shows up on the white button
+                  color={copied ? 'afterglow.7' : 'gray'}
                   onClick={() => {
                     copy();
                     showInfo({ message: 'Copied', icon: <ClipboardCheck /> });

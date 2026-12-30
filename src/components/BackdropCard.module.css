@@ -5,13 +5,19 @@
  */
 .root {
   --mantine-color-text: #fff;
+  --mantine-color-signal-filled: var(--artwork-accent);
+  --mantine-color-signal-filled-hover: var(--artwork-accent-hover);
+  --mantine-color-signal-contrast: var(--artwork-contrast);
+  --mantine-primary-color-filled: var(--artwork-accent);
+  --mantine-primary-color-filled-hover: var(--artwork-accent-hover);
+  --mantine-primary-color-contrast: var(--artwork-contrast);
   --mantine-color-dimmed: rgba(255, 255, 255, 0.74);
   --mantine-color-anchor: var(--mantine-color-signal-3);
 
   color: #fff;
   border-color: transparent;
   background:
-    linear-gradient(to bottom, rgba(14, 11, 22, 0.66), rgba(14, 11, 22, 0.9)),
+    linear-gradient(to bottom, rgba(var(--scrim-rgb), 0.66), rgba(var(--scrim-rgb), 0.9)),
     var(--image-url);
 
   /* Fallback when a show has no backdrop */

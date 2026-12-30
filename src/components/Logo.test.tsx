@@ -1,15 +1,14 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { renderWithProviders } from '@/test/render';
 import { Logo } from './Logo';
 
 describe('Logo', () => {
-  it('renders the light-scheme logo after mount', async () => {
+  it('renders a logo coloured by the theme', () => {
     renderWithProviders(<Logo w={120} h={40} />);
 
-    await waitFor(() => {
-      const image = screen.getByRole('img', { name: 'watchrr logo' });
-      expect(image).toHaveAttribute('src', '/watchrr-dark.png');
-    });
+    const logo = screen.getByRole('img', { name: 'watchrr logo' });
+    const fills = Array.from(logo.querySelectorAll('path'), (path) => path.getAttribute('fill'));
+    expect(fills).toEqual(['var(--logo-accent)', 'var(--mantine-color-bright)', 'var(--logo-done)']);
   });
 });
