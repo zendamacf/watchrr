@@ -1,10 +1,6 @@
-/* Room for the floating button and, on mobile, the tab bar */
+/* Room for the floating button */
 .bottomSpace {
-  height: calc(var(--tabbar-height) + 80px);
-
-  @media (min-width: $mantine-breakpoint-sm) {
-    height: 100px;
-  }
+  height: calc(var(--safe-bottom) + 100px);
 }
 
 /* On mobile the footer lives in the side menu instead */

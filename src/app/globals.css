@@ -1,11 +1,9 @@
 :root {
   --header-height: 60px;
-  --tabbar-height: 60px;
   /* Only reserve safe-area space when installed as a PWA. Firefox Android reports
-     a non-zero inset while the address bar is visible, which leaves a gap under the tab bar. */
+     a non-zero inset while the address bar is visible, which pushes bottom content up. */
   --safe-bottom: 0px;
-  /* Floating action button clears the mobile tab bar */
-  --fab-bottom: calc(var(--tabbar-height) + var(--safe-bottom) + 16px);
+  --fab-bottom: calc(var(--safe-bottom) + 30px);
 
   --mantine-color-error: var(--mantine-color-red-7);
   --mantine-color-anchor: var(--mantine-primary-color-filled);
@@ -23,10 +21,4 @@
 
 body {
   font-variant-numeric: tabular-nums;
-}
-
-@media (min-width: 48em) {
-  :root {
-    --fab-bottom: 30px;
-  }
 }
