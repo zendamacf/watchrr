@@ -1,8 +1,37 @@
 'use client';
 
-import { ActionIcon, Card, createTheme, Loader, LoadingOverlay, Modal, Paper } from '@mantine/core';
+import {
+  ActionIcon,
+  Anchor,
+  Card,
+  type CSSVariablesResolver,
+  createTheme,
+  defaultVariantColorsResolver,
+  Loader,
+  LoadingOverlay,
+  Modal,
+  mergeThemeOverrides,
+  Paper,
+  type VariantColorsResolver,
+} from '@mantine/core';
+import { DEFAULT_THEME_ID, THEME_PRESETS, type ThemeId } from '@/lib/theme/presets';
 
-export default createTheme({
+/**
+ * Mantine puts white text on every filled element. Some presets have bright dark-mode accents, so
+ * filled `signal`/`afterglow` elements take their text colour from a per-scheme variable instead.
+ */
+const variantColorResolver: VariantColorsResolver = (input) => {
+  const resolved = defaultVariantColorsResolver(input);
+  const color = input.color || input.theme.primaryColor;
+  if (input.variant === 'filled' && (color === 'signal' || color === 'afterglow')) {
+    return { ...resolved, color: `var(--mantine-color-${color}-contrast)` };
+  }
+  return resolved;
+};
+
+/** Everything the presets share. */
+const baseTheme = createTheme({
+  variantColorResolver,
   cursorType: 'pointer',
   primaryColor: 'signal',
   primaryShade: { light: 7, dark: 6 },
@@ -19,44 +48,6 @@ export default createTheme({
     },
   },
   colors: {
-    // Brand: "signal" is the primary accent, "afterglow" marks watched/done.
-    signal: [
-      '#ffe9ed',
-      '#ffd0d9',
-      '#ffa8b7',
-      '#ff8097',
-      '#ff627d',
-      '#ff4d6d', // Brand color
-      '#f0405f',
-      '#db3556',
-      '#c02c4a',
-      '#a02440',
-    ],
-    afterglow: [
-      '#e3fbf7',
-      '#c4f5ed',
-      '#9cede0',
-      '#74e3d3',
-      '#52dac7',
-      '#35d0ba', // Brand color
-      '#22a08e',
-      '#1b8777',
-      '#176f62',
-      '#10574d',
-    ],
-    // Dark scheme surfaces: dark[7] is the page ("night"), dark[6] is cards ("dusk").
-    dark: [
-      '#c9c5d6',
-      '#aba6bd',
-      '#8d87a3',
-      '#716a89',
-      '#4f4968',
-      '#352f4b',
-      '#211c31',
-      '#15121f',
-      '#100e18',
-      '#0a0810',
-    ],
     blue: [
       '#b3deff',
       '#99d3ff',
@@ -121,3 +112,57 @@ export default createTheme({
     }),
   },
 });
+
+export function buildTheme(id: ThemeId) {
+  const { signal, afterglow, dark } = THEME_PRESETS[id];
+  return mergeThemeOverrides(baseTheme, {
+    colors: { signal, afterglow, dark },
+    // Silver screen's accent is close to the text colour, so links need an underline to stand out
+    ...(id === 'silver' && { components: { Anchor: Anchor.extend({ defaultProps: { underline: 'always' } }) } }),
+  });
+}
+
+export function buildCssVariables(id: ThemeId): CSSVariablesResolver {
+  const preset = THEME_PRESETS[id];
+
+  const schemeVariables = ({ contrast, logoAccent, logoDone }: (typeof preset)['light']) => ({
+    '--mantine-color-signal-contrast': contrast,
+    '--mantine-color-afterglow-contrast': contrast,
+    '--mantine-primary-color-contrast': contrast,
+    '--logo-accent': logoAccent,
+    '--logo-done': logoDone,
+  });
+
+  // Cards and heroes are dark artwork in both modes, where Silver screen's near-black
+  // light-mode accent would disappear, so it keeps its dark-mode accent there
+  const artworkVariables = (scheme: 'light' | 'dark') => {
+    const useDark = scheme === 'dark' || id === 'silver';
+    const darkHoverShade = id === DEFAULT_THEME_ID ? 7 : 5;
+    return {
+      '--artwork-accent': preset.signal[useDark ? 6 : 7],
+      '--artwork-accent-hover': preset.signal[useDark ? darkHoverShade : 8],
+      '--artwork-contrast': (useDark ? preset.darkScheme : preset.light).contrast,
+    };
+  };
+
+  return () => ({
+    variables: { '--scrim-rgb': preset.scrim },
+    light: {
+      ...schemeVariables(preset.light),
+      ...artworkVariables('light'),
+      '--mantine-color-body': preset.lightPage,
+    },
+    dark: {
+      ...schemeVariables(preset.darkScheme),
+      ...artworkVariables('dark'),
+      // Mantine hovers with the next shade along, which in dark mode is the light-mode accent.
+      // The newer presets need a lighter shade so their dark button text stays readable.
+      ...(id !== DEFAULT_THEME_ID && {
+        '--mantine-color-signal-filled-hover': 'var(--mantine-color-signal-5)',
+        '--mantine-color-afterglow-filled-hover': 'var(--mantine-color-afterglow-5)',
+      }),
+    },
+  });
+}
+
+export default buildTheme(DEFAULT_THEME_ID);

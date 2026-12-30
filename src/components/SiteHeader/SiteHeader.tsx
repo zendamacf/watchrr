@@ -11,6 +11,7 @@ import { SignOutButton } from '@/components/auth/SignOutButton';
 import { routes } from '@/lib/routes';
 import { Logo } from '../Logo';
 import { AppFooter } from './AppFooter';
+import { ColorThemeMenu } from './ColorThemeMenu';
 import { isActiveRoute } from './isActiveRoute';
 import classes from './SiteHeader.module.css';
 import { SnoozedIndicator } from './SnoozedIndicator';
@@ -62,6 +63,7 @@ function MainNav({ drawerOpened, toggleDrawer }: { drawerOpened: boolean; toggle
 
         <Group h="100%" visibleFrom="sm">
           <SnoozedIndicator />
+          <ColorThemeMenu />
           <ThemeToggle />
           <SignOutButton className={classes.link} />
         </Group>
@@ -110,6 +112,7 @@ function MobileMenu({ drawerOpened, closeDrawer }: { drawerOpened: boolean; clos
       </Stack>
       <Divider my="sm" />
       <Stack gap={4}>
+        <ColorThemeMenu row className={classNames(classes.link, classes.drawerRow)} />
         <ThemeMenuItem className={classNames(classes.link, classes.drawerRow)} />
         <SignOutButton
           className={classNames(classes.link, classes.drawerRow)}

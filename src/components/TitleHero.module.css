@@ -5,6 +5,12 @@
  */
 .root {
   --mantine-color-text: #fff;
+  --mantine-color-signal-filled: var(--artwork-accent);
+  --mantine-color-signal-filled-hover: var(--artwork-accent-hover);
+  --mantine-color-signal-contrast: var(--artwork-contrast);
+  --mantine-primary-color-filled: var(--artwork-accent);
+  --mantine-primary-color-filled-hover: var(--artwork-accent-hover);
+  --mantine-primary-color-contrast: var(--artwork-contrast);
   --mantine-color-dimmed: rgba(255, 255, 255, 0.78);
 
   position: relative;
@@ -16,7 +22,7 @@
   color: #fff;
   border-radius: var(--mantine-radius-lg);
   background:
-    linear-gradient(to top, rgba(14, 11, 22, 0.96) 0%, rgba(14, 11, 22, 0.6) 50%, rgba(14, 11, 22, 0.2) 100%),
+    linear-gradient(to top, rgba(var(--scrim-rgb), 0.96) 0%, rgba(var(--scrim-rgb), 0.6) 50%, rgba(var(--scrim-rgb), 0.2) 100%),
     var(--image-url);
 
   /* Fallback when a movie has no backdrop */

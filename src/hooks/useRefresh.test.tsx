@@ -45,7 +45,7 @@ describe('useRefresh', () => {
         expect(mockUpdate).toHaveBeenCalledWith(
           expect.objectContaining({
             id: 'notification-id',
-            color: 'afterglow',
+            color: 'afterglow.7',
             loading: false,
           }),
         );
@@ -81,7 +81,7 @@ describe('useRefresh', () => {
         expect(mockUpdate).toHaveBeenCalledWith(
           expect.objectContaining({
             id: 'notification-id',
-            color: 'afterglow',
+            color: 'afterglow.7',
           }),
         );
       });

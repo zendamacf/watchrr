@@ -32,7 +32,7 @@
 
 .watchedTick {
   flex: none;
-  color: var(--mantine-color-afterglow-6);
+  color: var(--mantine-color-afterglow-filled);
 }
 
 .unwatchAction {

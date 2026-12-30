@@ -50,6 +50,12 @@ describe('SiteHeader', () => {
     });
   });
 
+  it('offers the theme picker in the header', () => {
+    renderWithProviders(<SiteHeader />);
+
+    expect(screen.getByRole('button', { name: 'Theme' })).toBeInTheDocument();
+  });
+
   it('navigates from the mobile menu and closes it', async () => {
     // The menu button only exists below the `sm` breakpoint
     happyDOM().setViewport({ width: 375, height: 812 });

@@ -1,12 +1,14 @@
 import '@mantine/core/styles.css';
 
-import { ColorSchemeScript, MantineProvider, mantineHtmlProps } from '@mantine/core';
+import { ColorSchemeScript, mantineHtmlProps } from '@mantine/core';
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Figtree } from 'next/font/google';
+import { cookies } from 'next/headers';
 import type { ReactNode } from 'react';
 import { UmamiAnalytics } from '@/components/analytics/UmamiAnalytics';
+import { ThemeProvider } from '@/components/theme/ThemeProvider';
+import { parseThemeId, THEME_COOKIE } from '@/lib/theme/presets';
 import './globals.css';
-import theme from './theme';
 
 const bodyFont = Figtree({
   subsets: ['latin'],
@@ -39,7 +41,9 @@ export const viewport: Viewport = {
 
 const DEFAULT_COLOR_THEME = 'auto';
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const themeId = parseThemeId((await cookies()).get(THEME_COOKIE)?.value);
+
   return (
     <html lang="en" {...mantineHtmlProps} className={`${bodyFont.variable} ${displayFont.variable}`}>
       <head>
@@ -47,9 +51,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <UmamiAnalytics />
-        <MantineProvider theme={theme} defaultColorScheme={DEFAULT_COLOR_THEME}>
+        <ThemeProvider initialThemeId={themeId} defaultColorScheme={DEFAULT_COLOR_THEME}>
           {children}
-        </MantineProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

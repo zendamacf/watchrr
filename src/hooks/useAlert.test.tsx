@@ -34,7 +34,7 @@ describe('useAlert', () => {
     result.current.showSuccess({ title: 'Done', message: 'Saved' });
     expect(mockShow).toHaveBeenCalledWith(
       expect.objectContaining({
-        color: 'afterglow',
+        color: 'afterglow.7',
         loading: false,
         autoClose: 2000,
       }),
@@ -82,7 +82,7 @@ describe('useAlert', () => {
     expect(mockUpdate).toHaveBeenCalledWith(
       expect.objectContaining({
         id: 'notification-id',
-        color: 'afterglow',
+        color: 'afterglow.7',
         loading: false,
       }),
     );

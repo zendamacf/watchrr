@@ -139,8 +139,8 @@ export const StatsPage = () => {
           dataKey="week"
           type="stacked"
           series={[
-            { name: 'Episodes', color: 'signal.6' },
-            { name: 'Movies', color: 'afterglow.6' },
+            { name: 'Episodes', color: 'signal' },
+            { name: 'Movies', color: 'afterglow' },
           ]}
           withLegend
         />
@@ -150,7 +150,7 @@ export const StatsPage = () => {
         <Title order={4} mb="sm">
           Most active days
         </Title>
-        <BarChart h={220} data={weekdays} dataKey="day" series={[{ name: 'Watched', color: 'signal.6' }]} />
+        <BarChart h={220} data={weekdays} dataKey="day" series={[{ name: 'Watched', color: 'signal' }]} />
       </Paper>
 
       <Paper withBorder p="md" radius="md">
@@ -169,8 +169,8 @@ export const StatsPage = () => {
             orientation="vertical"
             type="stacked"
             series={[
-              { name: 'Episodes', color: 'signal.6' },
-              { name: 'Movies', color: 'afterglow.6' },
+              { name: 'Episodes', color: 'signal' },
+              { name: 'Movies', color: 'afterglow' },
             ]}
             withLegend
             yAxisProps={{ width: 100 }}
