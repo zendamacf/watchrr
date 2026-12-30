@@ -21,7 +21,7 @@
     "changeset:version": "changeset version"
   },
   "lint-staged": {
-    "*": "npm run lint:fix && npm run format"
+    "*": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
   },
   "dependencies": {
     "@mantine/charts": "^9.7.4",
